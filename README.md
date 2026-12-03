@@ -1,5 +1,15 @@
 # Daily Tech Digest
 
-A small repo that writes itself: a GitHub Action commits a Markdown digest of top tech stories every day.
+A small repo that writes itself. Every day a GitHub Action collects the top stories from free, keyless sources and commits a Markdown digest:
 
-The first digest lands with the first workflow run.
+- **Hacker News**: current front page
+- **GitHub**: fastest-growing new repositories of the past week (search API, sorted by stars)
+- **DEV Community**: top articles of the day
+
+Digests live in `digests/YYYY/MM/YYYY-MM-DD.md` (dates are IST). The workflow runs twice a day (07:43 and 15:07 IST); the second run does nothing if the day's digest already exists.
+
+## Recent days
+
+- [2026-12-03](digests/2026/12/2026-12-03.md): 30 stories
+
+_1 digest so far. Built with Node and no dependencies; see `scripts/digest.mjs`._
