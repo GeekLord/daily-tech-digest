@@ -1,0 +1,56 @@
+name: Daily tech digest
+
+on:
+  schedule:
+    # 02:13 UTC = 07:43 AM IST
+    - cron: '13 2 * * *'
+    # 09:37 UTC = 03:07 PM IST (backup if the first slot is dropped)
+    - cron: '37 9 * * *'
+  workflow_dispatch:
+    inputs:
+      force_update:
+        description: "Rebuild today's digest even if it already exists"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-digest
+  cancel-in-progress: false
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+
+      - name: Build today's digest
+        env:
+          FORCE_UPDATE: ${{ inputs.force_update == true }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/digest.mjs
+
+      - name: Commit and push
+        env:
+          BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          set -euo pipefail
+          git config user.name "GeekLord"
+          git config user.email "214471+GeekLord@users.noreply.github.com"
+          git add digests README.md
+          if git diff --cached --quiet; then
+            echo "Nothing to commit."
+            exit 0
+          fi
+          git commit -m "digest: $(TZ=Asia/Kolkata date +%Y-%m-%d)"
+          git pull --rebase origin "$BRANCH"
+          git push origin "HEAD:$BRANCH"
