@@ -10,6 +10,7 @@ Digests live in `digests/YYYY/MM/YYYY-MM-DD.md` (dates are IST). The workflow ru
 
 ## Recent days
 
+- [2026-12-17](digests/2026/12/2026-12-17.md): 30 stories
 - [2026-12-16](digests/2026/12/2026-12-16.md): 30 stories
 - [2026-12-15](digests/2026/12/2026-12-15.md): 30 stories
 - [2026-12-14](digests/2026/12/2026-12-14.md): 30 stories
@@ -25,4 +26,4 @@ Digests live in `digests/YYYY/MM/YYYY-MM-DD.md` (dates are IST). The workflow ru
 - [2026-12-04](digests/2026/12/2026-12-04.md): 30 stories
 - [2026-12-03](digests/2026/12/2026-12-03.md): 30 stories
 
-_14 digests so far. Built with Node and no dependencies; see `scripts/digest.mjs`._
+_15 digests so far. Built with Node and no dependencies; see `scripts/digest.mjs`._
